@@ -1,236 +1,127 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1769aa">
-  <title>My Hisab App</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: Arial, sans-serif;
-      background: #f2f5f9;
-      color: #222;
-    }
-
-    .container {
-      max-width: 600px;
-      margin: auto;
-    }
-
-    h1 {
-      text-align: center;
-      color: #1769aa;
-      margin: 12px 0 22px;
-    }
-
-    .card {
-      background: white;
-      padding: 18px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px #0000000d;
-    }
-
-    .summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .summary .card {
-      text-align: center;
-      margin: 0;
-    }
-
-    .balance {
-      grid-column: 1 / -1;
-    }
-
-    .green {
-      color: #16864b;
-    }
-
-    .red {
-      color: #d13b3b;
-    }
-
-    .muted {
-      color: #777;
-      padding: 12px 0;
-      text-align: center;
-    }
-
-    label {
-      display: block;
-      margin: 12px 0 6px;
-      font-weight: bold;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 16px;
-      background: white;
-    }
-
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 15px;
-      cursor: pointer;
-      background: #1769aa;
-      color: white;
-    }
-
-    #save {
-      width: 100%;
-      margin-top: 18px;
-      font-weight: bold;
-    }
-
-    button:disabled {
-      opacity: .6;
-    }
-
-    .danger {
-      background: #d83b3b;
-    }
-
-    .tx {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .tx small {
-      display: block;
-      color: #777;
-      margin-top: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .actions button {
-      flex: 1;
-    }
-
-    #message, #saveMessage {
-      text-align: center;
-      font-size: 14px;
-      margin: 12px 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1769aa">
+<title>My Hisab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:Arial;background:#f2f5f9;color:#222}
+.container{max-width:600px;margin:auto}
+h1{text-align:center;color:#1769aa}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 10px #0000000d}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.summary .card{text-align:center;margin:0}
+.balance{grid-column:1/-1}
+.green{color:#16864b}.red{color:#d13b3b}
+label{display:block;margin:12px 0 6px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:16px;background:white}
+button{border:0;border-radius:8px;padding:11px 14px;font-size:15px;cursor:pointer;background:#1769aa;color:white}
+#save{width:100%;margin-top:18px;font-weight:bold}
+.danger{background:#d83b3b}
+.edit{background:#e6a52b;color:#222}
+.tx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.tx small{display:block;color:#777;margin-top:5px}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1}
+.muted{text-align:center;color:#777;padding:12px}
+#message,#saveMessage{font-size:14px;text-align:center;margin:12px 0}
+.catrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
+.catbuttons{display:flex;gap:6px}
+.catbuttons button{padding:7px 10px;font-size:13px}
+.hidden{display:none!important}
+</style>
 </head>
-
 <body>
-  <div class="container">
+<div class="container">
+<h1>📒 My Hisab</h1>
+<div id="message">अकाउंट तैयार हो रहा है...</div>
 
-    <h1>📒 My Hisab</h1>
+<div id="login" class="hidden"></div>
 
-    <div id="message">आपका अकाउंट तैयार हो रहा है...</div>
+<main id="app" class="hidden">
 
-    <div id="login" class="hidden"></div>
+<section class="summary">
+<div class="card">
+<p>कुल आमदनी</p>
+<h2 class="green" id="incomeTotal">₹0</h2>
+</div>
+<div class="card">
+<p>कुल खर्च</p>
+<h2 class="red" id="expenseTotal">₹0</h2>
+</div>
+<div class="card balance">
+<p>बाकी बैलेंस</p>
+<h2 id="balanceTotal">₹0</h2>
+</div>
+</section>
 
-    <main id="app" class="hidden">
+<section class="card">
+<h3>नई एंट्री जोड़ें</h3>
 
-      <section class="summary">
+<label>एंट्री का प्रकार</label>
+<select id="type">
+<option value="income">आमदनी</option>
+<option value="expense">खर्च</option>
+</select>
 
-        <div class="card">
-          <p>कुल आमदनी</p>
-          <h2 class="green" id="incomeTotal">₹0</h2>
-        </div>
+<label>रकम (₹)</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="रकम डालें">
 
-        <div class="card">
-          <p>कुल खर्च</p>
-          <h2 class="red" id="expenseTotal">₹0</h2>
-        </div>
+<label>कैटेगरी चुनें</label>
+<select id="category">
+<option value="">कैटेगरी चुनें</option>
+</select>
 
-        <div class="card balance">
-          <p>बाकी बैलेंस</p>
-          <h2 id="balanceTotal">₹0</h2>
-        </div>
+<label>तारीख</label>
+<input id="date" type="date">
 
-      </section>
+<label>नोट</label>
+<input id="note" type="text" placeholder="कुछ लिखना हो तो लिखें">
 
-      <section class="card">
+<button id="save">एंट्री सेव करें</button>
+<div id="saveMessage"></div>
+</section>
 
-        <h3>नई एंट्री जोड़ें</h3>
+<section class="card">
+<h3>⚙️ Category मैनेज करें</h3>
 
-        <label>एंट्री का प्रकार</label>
-        <select id="type">
-          <option value="income">आमदनी</option>
-          <option value="expense">खर्च</option>
-        </select>
+<label>किसकी Category?</label>
+<select id="manageCategoryType">
+<option value="income">आमदनी</option>
+<option value="expense">खर्च</option>
+</select>
 
-        <label>रकम (₹)</label>
-        <input id="amount" type="number" min="0.01"
-          step="0.01" placeholder="रकम डालें">
+<label>नई Category का नाम</label>
+<input id="newCategoryName" type="text" placeholder="जैसे वेतन, किराया, पेट्रोल">
 
-        <label>कैटेगरी</label>
-        <input id="category" type="text"
-          placeholder="जैसे किराया, वेतन, खाना">
+<button id="addCategory" style="width:100%;margin-top:12px">+ Category जोड़ें</button>
 
-        <label>तारीख</label>
-        <input id="date" type="date">
+<h3>मेरी Category List</h3>
+<div id="categoryList">
+<div class="muted">लोड हो रही है...</div>
+</div>
+<div id="categoryMessage"></div>
+</section>
 
-        <label>नोट</label>
-        <input id="note" type="text"
-          placeholder="कुछ लिखना हो तो लिखें">
+<section class="card">
+<h3>महीने का हिसाब</h3>
+<label>महीना चुनें</label>
+<input id="month" type="month">
+<p id="count">0 एंट्री</p>
+<div id="transactions">
+<div class="muted">लोड हो रहा है...</div>
+</div>
+<div class="actions">
+<button id="csv">CSV डाउनलोड</button>
+<button id="pdf">PDF / Print</button>
+</div>
+</section>
 
-        <button id="save">एंट्री सेव करें</button>
-
-        <div id="saveMessage"></div>
-
-      </section>
-
-      <section class="card">
-
-        <h3>महीने का हिसाब</h3>
-
-        <label>महीना चुनें</label>
-        <input id="month" type="month">
-
-        <p id="count">0 एंट्री</p>
-
-        <div id="transactions">
-          <div class="muted">लोड हो रहा है...</div>
-        </div>
-
-        <div class="actions">
-          <button id="csv">CSV डाउनलोड</button>
-          <button id="pdf">PDF / Print</button>
-        </div>
-
-      </section>
-
-      <button id="logout" class="hidden">Logout</button>
-
-    </main>
-  </div>
-
-  <script type="module" src="app.js"></script>
+<button id="logout" class="hidden">Logout</button>
+</main>
+</div>
+<script type="module" src="app.js"></script>
 </body>
 </html>
- 
